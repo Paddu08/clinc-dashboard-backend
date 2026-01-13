@@ -8,6 +8,7 @@ from fastapi import FastAPI, HTTPException, Depends
 from .db.models import Note, NoteCreate, NoteUpdate, Notes_db
 from datetime import datetime
 from .db.db import get_session, create_db_and_tables
+from .db.seed import seed_notes
 from sqlmodel import Session
 
 from sqlmodel import text
@@ -15,6 +16,7 @@ from sqlmodel import text
 app = FastAPI()
 
 origins = [
+    "https://clinc-dashboard-frontend.vercel.app",
 
     "http://localhost:5173",
 ]
@@ -30,6 +32,7 @@ app.add_middleware(
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
+    seed_notes()
 
 
 @app.get("/api/v1/notes",response_model=List[Notes_db])

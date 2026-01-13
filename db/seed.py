@@ -1,40 +1,56 @@
 from datetime import datetime, timedelta
+import random
 from sqlmodel import Session, select
-from db.db import engine
-from db.models import Notes_db
+from .db import engine
+from .models import Notes_db
 
-def seed_notes():
+
+PATIENTS = [
+    "John Smith", "Emily Davis", "Michael Brown", "Sarah Johnson",
+    "David Wilson", "Laura Martinez", "Daniel Anderson", "Sophia Taylor",
+    "James Thomas", "Olivia Moore", "Ethan White", "Ava Harris",
+    "Noah Martin", "Isabella Thompson", "Liam Garcia"
+]
+
+SUMMARIES = [
+    "Routine health check",
+    "Follow-up for blood pressure",
+    "Diabetes monitoring",
+    "Chest pain evaluation",
+    "Annual physical exam",
+    "Medication review",
+    "Headache and dizziness",
+    "Post-surgery follow-up",
+    "Lab results discussion",
+    "Flu symptoms",
+]
+
+STATUSES = ["Draft", "Reviewed", "Submitted"]
+
+
+def seed_notes(count=50):
     with Session(engine) as session:
-
         existing = session.exec(select(Notes_db)).first()
         if existing:
             print("Notes already seeded")
             return
 
-        notes = [
-            Notes_db(
-                patient="John Smith",
-                date=datetime.now() - timedelta(days=2),
-                summary="Follow-up for blood pressure",
-                status="Draft",
-            ),
-            Notes_db(
-                patient="Emily Davis",
-                date=datetime.now() - timedelta(days=1),
-                summary="Routine diabetes check",
-                status="Reviewed",
-            ),
-            Notes_db(
-                patient="Michael Brown",
-                date=datetime.now(),
-                summary="Chest pain evaluation",
-                status="Submitted",
-            ),
-        ]
+        notes = []
+
+        for i in range(count):
+            note = Notes_db(
+                patient=random.choice(PATIENTS),
+                date=datetime.utcnow() - timedelta(days=random.randint(0, 60)),
+                summary=random.choice(SUMMARIES),
+                status=random.choice(STATUSES),
+                created_at=datetime.utcnow() - timedelta(days=random.randint(0, 60)),
+                updated_at=datetime.utcnow(),
+            )
+            notes.append(note)
 
         session.add_all(notes)
         session.commit()
-        print("Database seeded successfully.")
 
-if __name__ == "__main__":
-    seed_notes()
+        print(f"Seeded {count} notes successfully.")
+
+
