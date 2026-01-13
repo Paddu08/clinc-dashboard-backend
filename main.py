@@ -32,7 +32,7 @@ app.add_middleware(
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
-    #seed_notes()
+    seed_notes()
 
 
 from fastapi import Query
