@@ -6,7 +6,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from fastapi import FastAPI, HTTPException, Depends
 from .db.models import Note, NoteCreate, NoteUpdate, Notes_db
-from datetime import datetime
+from datetime import datetime, date, timedelta
 from .db.db import get_session, create_db_and_tables
 from .db.seed import seed_notes
 from sqlmodel import Session
@@ -71,7 +71,7 @@ def get_notes(
     
 
 
-@app.post("/api/v1/notes", response_model=NoteCreate)
+@app.post("/api/v1/notes", response_model=Notes_db)
 def create_note(
     body: NoteCreate,
     session: Session = Depends(get_session)

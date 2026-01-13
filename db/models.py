@@ -1,6 +1,6 @@
 from pydantic import BaseModel
 from typing import Optional
-from datetime import datetime
+from datetime import date,datetime
 from sqlmodel import SQLModel
 
 from typing import Optional
@@ -14,7 +14,7 @@ class Notes_db(SQLModel, table=True):
     id: Optional[int] = Field(default=None, primary_key=True)
 
     patient: str
-    date: datetime
+    date: date
     summary: str
     status: str
 
@@ -25,7 +25,7 @@ class Notes_db(SQLModel, table=True):
 class Note(SQLModel):
     id: Optional[int]
     patient: str
-    date: datetime
+    date: date
     summary: str
     status: str
     created_at: datetime
@@ -34,13 +34,13 @@ class Note(SQLModel):
 
 class NoteCreate(SQLModel):
     patient: str
-    date: datetime
+    date: date
     summary: str
     status: str
 
 
 class NoteUpdate(BaseModel):
     patient: Optional[str]
-    date: Optional[datetime]
+    date: Optional[date]
     summary: Optional[str]
     status: Optional[str]
