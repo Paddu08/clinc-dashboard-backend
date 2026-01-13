@@ -1,0 +1,105 @@
+from sqlmodel import Session, select
+from fastapi import Depends, HTTPException
+from typing import Union, List
+
+from fastapi.middleware.cors import CORSMiddleware
+
+from fastapi import FastAPI, HTTPException, Depends
+from .db.models import Note, NoteCreate, NoteUpdate, Notes_db
+from datetime import datetime
+from .db.db import get_session, create_db_and_tables
+from sqlmodel import Session
+
+from sqlmodel import text
+
+app = FastAPI()
+
+origins = [
+
+    "http://localhost:5173",
+]
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=origins,
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.on_event("startup")
+def on_startup():
+    create_db_and_tables()
+
+
+@app.get("/api/v1/notes",response_model=List[Notes_db])
+def read_root(session: Session = Depends(get_session)):
+    result = session.exec(text("SELECT * FROM Notes_db")).all()
+    
+    return result
+    
+
+
+@app.post("/api/v1/notes", response_model=NoteCreate)
+def create_note(
+    body: NoteCreate,
+    session: Session = Depends(get_session)
+):
+    note = Notes_db(
+        patient=body.patient,
+        date=body.date,
+        summary=body.summary,
+        status=body.status,
+        created_at=datetime.utcnow(),
+        updated_at=datetime.utcnow(),
+    )
+
+    session.add(note)
+    session.commit()
+    session.refresh(note)
+
+    return note
+
+
+@app.put("/api/v1/notes/{id}", response_model=Notes_db)
+def update_note(
+    id: int,
+    body: NoteUpdate,
+    session: Session = Depends(get_session)
+):
+    note = session.get(Notes_db, id)
+
+    if not note:
+        raise HTTPException(status_code=404, detail="Note not found")
+
+    data = body.model_dump(exclude_unset=True)
+
+    for key, value in data.items():
+        setattr(note, key, value)
+
+    note.updated_at = datetime.utcnow()
+
+    session.add(note)
+    session.commit()
+    session.refresh(note)
+
+    return note
+
+
+@app.delete("/api/v1/notes/{id}")
+def delete_note(
+    id: int,
+    session: Session = Depends(get_session)
+):
+    note = session.get(Notes_db, id)
+
+    if not note:
+        raise HTTPException(status_code=404, detail="Note not found")
+
+    session.delete(note)
+    session.commit()
+
+    return {
+        "status": "deleted",
+        "id": id
+    }
