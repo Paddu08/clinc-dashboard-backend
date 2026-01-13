@@ -182,3 +182,8 @@ DELETE /api/v1/notes/{id}
 
 
 This backend is production-ready, paginated, seeded, and designed specifically for the Clinic Dashboard frontend.
+
+
+Pending
+[] break into service,router.
+
