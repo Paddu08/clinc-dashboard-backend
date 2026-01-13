@@ -32,7 +32,7 @@ class Note(SQLModel):
     updated_at: datetime
 
 
-class NoteCreate(SQLModel):
+class NoteCreate(BaseModel):
     patient: str
     date: date
     summary: str
