@@ -14,18 +14,7 @@ SQLite (local) / PostgreSQL (production)
 
 CORS Middleware
 
-Project Structure
-backend/
-│
-├── app/
-│   ├── main.py
-│   ├── db/
-│   │   ├── db.py
-│   │   ├── models.py
-│   │   └── seed.py
-│
-├── requirements.txt
-└── README.md
+
 
 Local Setup
 
