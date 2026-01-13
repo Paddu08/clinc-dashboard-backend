@@ -32,14 +32,42 @@ app.add_middleware(
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
-    seed_notes()
+    #seed_notes()
 
 
-@app.get("/api/v1/notes",response_model=List[Notes_db])
-def read_root(session: Session = Depends(get_session)):
-    result = session.exec(text("SELECT * FROM Notes_db")).all()
-    
-    return result
+from fastapi import Query
+from sqlmodel import select, func
+
+@app.get("/api/v1/notes")
+def get_notes(
+    page: int = Query(1, ge=1),
+    limit: int = Query(5, ge=1, le=100),
+    session: Session = Depends(get_session),
+):
+    offset = (page - 1) * limit
+
+    notes = session.exec(
+        select(Notes_db)
+        .offset(offset)
+        .limit(limit)
+        .order_by(Notes_db.date.desc())
+    ).all()
+
+   
+    total = session.exec(
+        select(func.count()).select_from(Notes_db)
+    ).one()
+
+    total_pages = (total + limit - 1) // limit
+
+    return {
+        "items": notes,
+        "total": total,
+        "page": page,
+        "limit": limit,
+        "totalPages": total_pages,
+    }
+
     
 
 
