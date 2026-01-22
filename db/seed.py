@@ -39,7 +39,7 @@ def seed_notes(count=50):
 
         for i in range(count):
             note = Notes_db(
-                patient=random.choice(PATIENTS),
+                patient_name=random.choice(PATIENTS),
                 date=date.today() - timedelta(days=random.randint(0, 60)),
                 summary=random.choice(SUMMARIES),
                 status=random.choice(STATUSES),
