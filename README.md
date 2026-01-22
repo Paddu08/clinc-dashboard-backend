@@ -14,18 +14,7 @@ SQLite (local) / PostgreSQL (production)
 
 CORS Middleware
 
-Project Structure
-backend/
-│
-├── app/
-│   ├── main.py
-│   ├── db/
-│   │   ├── db.py
-│   │   ├── models.py
-│   │   └── seed.py
-│
-├── requirements.txt
-└── README.md
+
 
 Local Setup
 
@@ -193,3 +182,8 @@ DELETE /api/v1/notes/{id}
 
 
 This backend is production-ready, paginated, seeded, and designed specifically for the Clinic Dashboard frontend.
+
+
+Pending
+[] break into service,router.
+
