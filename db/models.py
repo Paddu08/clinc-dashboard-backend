@@ -13,7 +13,7 @@ class Notes_db(SQLModel, table=True):
 
     id: Optional[int] = Field(default=None, primary_key=True)
 
-    patient: str
+    patient_name: str
     date: date
     summary: str
     status: str
@@ -24,7 +24,7 @@ class Notes_db(SQLModel, table=True):
 
 class Note(SQLModel):
     id: Optional[int]
-    patient: str
+    patient_name: str
     date: date
     summary: str
     status: str
@@ -33,14 +33,14 @@ class Note(SQLModel):
 
 
 class NoteCreate(BaseModel):
-    patient: str
+    patient_name: str
     date: date
     summary: str
     status: str
 
 
 class NoteUpdate(BaseModel):
-    patient: Optional[str]
+    patient_name: Optional[str]
     date: Optional[date]
     summary: Optional[str]
     status: Optional[str]

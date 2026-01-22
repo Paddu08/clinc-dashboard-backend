@@ -32,7 +32,7 @@ app.add_middleware(
 @app.on_event("startup")
 def on_startup():
     create_db_and_tables()
-    seed_notes()
+   # seed_notes()
 
 
 from fastapi import Query
@@ -77,7 +77,7 @@ def create_note(
     session: Session = Depends(get_session)
 ):
     note = Notes_db(
-        patient=body.patient,
+        patient_name=body.patient_name,
         date=body.date,
         summary=body.summary,
         status=body.status,
