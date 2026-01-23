@@ -38,7 +38,7 @@ def on_startup():
 from fastapi import Query
 from sqlmodel import select, func
 
-@app.get("/api/v1/notes")
+@app.get("/api/v1/notes", status_code=200)
 def get_notes(
     page: int = Query(1, ge=1),
     limit: int = Query(5, ge=1, le=100),
@@ -71,7 +71,7 @@ def get_notes(
     
 
 
-@app.post("/api/v1/notes", response_model=Notes_db)
+@app.post("/api/v1/notes", response_model=Notes_db, status_code=201)
 def create_note(
     body: NoteCreate,
     session: Session = Depends(get_session)
@@ -92,7 +92,7 @@ def create_note(
     return note
 
 
-@app.put("/api/v1/notes/{id}", response_model=Notes_db)
+@app.put("/api/v1/notes/{id}", response_model=Notes_db, status_code=201)
 def update_note(
     id: int,
     body: NoteUpdate,
@@ -117,7 +117,7 @@ def update_note(
     return note
 
 
-@app.delete("/api/v1/notes/{id}")
+@app.delete("/api/v1/notes/{id}", status_code=201)
 def delete_note(
     id: int,
     session: Session = Depends(get_session)
